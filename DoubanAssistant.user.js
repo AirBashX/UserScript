@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         豆瓣助手
-// @version      1.2.4
+// @version      1.2.5
 // @namespace    airbash/DoubanAssistant
 // @homepageURL  https://github.com/AirBashX/UserScript
 // @author       airbash
@@ -207,8 +207,10 @@
 				{
 					name: "电影天堂",
 					search: "https://www.dygod.vip/e/search/index.php",
-					data: "show=title&tempid=1&keyboard=" + douban_gbk_name + "&Submit=%C1%A2%BC%B4%CB%D1%CB%F7",
+					data: "classid=0&show=title%2Csmalltext&tempid=1&keyboard=" + douban_gbk_name + "&Submit=%C1%A2%BC%B4%CB%D1%CB%F7",
+					referer: "https://www.dygod.vip/index.html",
 					xhrType: "click",
+					anonymous: true,
 				},
 				{
 					name: "BT之家",
@@ -222,7 +224,7 @@
 			links: [
 				{
 					name: "rarbg",
-					search: "https://rarbg.torrentbay.st/get-posts/keywords:" + douban_en_name,
+					search: "https://therarbg.to/get-posts/keywords:" + douban_en_name,
 				},
 				{
 					name: "海盗湾",
@@ -293,32 +295,20 @@
 					search: "https://soali.net/search?keyword=" + douban_cn_name + "&app=quark",
 				},
 				{
-					name: "混合盘",
-					search: "https://hunhepan.com/search?enabled=true&q=" + douban_cn_name,
-				},
-				{
-					name: "伏羲盘",
-					search: "https://fuxipan.com/search?q=" + douban_cn_name,
-				},
-				{
-					name: "夸克盘搜",
-					search: "https://qkpanso.com/search?q=" + douban_cn_name,
-				},
-				{
-					name: "阿里盘搜",
-					search: "https://www.alipanx.com/search?q=" + douban_cn_name,
-				},
-				{
-					name: "懒盘搜索",
-					search: "https://www.lzpanx.com/search?q=" + douban_cn_name,
-				},
-				{
 					name: "小云搜索",
 					search: "https://www.yunso.net/index/user/s?wd=" + douban_cn_name,
 				},
 				{
 					name: "盘了个盘",
 					search: "https://www.panlegepan.com/s/" + douban_cn_name,
+				},
+				{
+					name: "寻迹",
+					search: "https://search.toolmulti.com/?kw=" + douban_cn_name,
+				},
+				{
+					name: "盘搜搜",
+					search: "https://www.kuasoso.com/search?q=" + douban_cn_name,
 				},
 				{
 					name: "V盘搜",
@@ -440,6 +430,7 @@
 					method: "POST",
 					headers: {
 						"Content-Type": "application/x-www-form-urlencoded",
+						referer: link.referer,
 					},
 					timeout: 5000,
 					anonymous: link.anonymous,
