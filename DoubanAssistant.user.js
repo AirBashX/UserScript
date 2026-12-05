@@ -27,7 +27,19 @@
 ///<reference path="./tampermonkey-reference.d.ts" />
 ///<reference path="./sweetalert2.d.ts" />
 (function () {
-	// "use strict";
+	"use strict";
+
+	//封装日志
+	const LOG_LEVELS = { DEBUG: 0, INFO: 1, WARN: 2, ERROR: 3, NONE: 4 };
+	const currentLevel = LOG_LEVELS.INFO;
+
+	const logger = {
+		debug: (...message) => currentLevel <= LOG_LEVELS.DEBUG && console.debug("[豆瓣助手]", ...message),
+		info: (...message) => currentLevel <= LOG_LEVELS.INFO && console.info("[豆瓣助手]", ...message),
+		warn: (...message) => currentLevel <= LOG_LEVELS.WARN && console.warn("[豆瓣助手]", ...message),
+		error: (...message) => currentLevel <= LOG_LEVELS.ERROR && console.error("[豆瓣助手]", ...message),
+	};
+
 	const url = location.href;
 	const head = document.head;
 	let imdb_id_item, imdb_id, douban_en_name, douban_cn_name, douban_gbk_name, douban_id;
@@ -291,28 +303,40 @@
 			name: "网盘搜索",
 			links: [
 				{
-					name: "soali",
-					search: "https://soali.net/search?keyword=" + douban_cn_name + "&app=quark",
-				},
-				{
-					name: "小云搜索",
-					search: "https://www.yunso.net/index/user/s?wd=" + douban_cn_name,
-				},
-				{
-					name: "盘了个盘",
-					search: "https://www.panlegepan.com/s/" + douban_cn_name,
+					name: "觅盘",
+					search: `https://www.mipan.so/?q=${douban_cn_name}`,
 				},
 				{
 					name: "寻迹",
-					search: "https://search.toolmulti.com/?kw=" + douban_cn_name,
+					search: `https://search.toolmulti.com/?kw=${douban_cn_name}`,
 				},
 				{
-					name: "盘搜搜",
-					search: "https://www.kuasoso.com/search?q=" + douban_cn_name,
+					name: "97盘搜",
+					search: `https://pansoo.net/search?q=${douban_cn_name}&type=online`,
 				},
 				{
-					name: "V盘搜",
-					search: "http://www.vpansou.com/query?wd=" + douban_cn_name,
+					name: "短剧搜",
+					search: `https://www.duanjuso.cc/search?q=${douban_cn_name}/`,
+				},
+				{
+					name: "夸搜搜",
+					search: `https://www.kuasoso.com/search?q=${douban_cn_name}`,
+				},
+				{
+					name: "大盘搜",
+					search: `https://dapanso.com/search?keyword=${douban_cn_name}/`,
+				},
+				{
+					name: "soali",
+					search: `https://soali.net/search?keyword=${douban_cn_name}&app=quark`,
+				},
+				{
+					name: "小云搜索",
+					search: `https://www.yunso.net/index/user/s?wd=${douban_cn_name}`,
+				},
+				{
+					name: "夸克盘搜",
+					search: `https://www.zhongchuangwl.com/s/${douban_cn_name}/`,
 				},
 			],
 		},
@@ -522,8 +546,21 @@
 			'<div class="smail_div"><div class="switch"><input type="checkbox" class="checkbox" id="' + webSite.id + '"/><div class="bt"></div><div class="bg"></div></div>' + webSite.name + "</div>";
 	}
 	swal_html += "</div>";
-})();
 
-//错误笔记
-//这只是个片段
-// const item = document.createRange().createContextualFragment(str);
+	/**
+	 * 隐藏不需要的元素
+	 * @param      {String}  el    The item
+	 */
+	function displayItem(el) {
+		// 1.通过css隐藏元素
+		const styleEl = document.createElement("style");
+		styleEl.textContent = `${el} { display: none !important; }`;
+		document.head.appendChild(styleEl);
+
+		// 2.通过style隐藏元素
+		const items = document.querySelectorAll(el);
+		for (const item of items) {
+			item.style.display = "none";
+		}
+	}
+})();
